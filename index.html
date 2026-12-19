@@ -458,6 +458,8 @@
     .explore-grid .cap-card { padding: 1.4rem 1.5rem; }
     .explore-grid .cap-title { font-size: 1rem; }
     .explore-grid .cap-desc { font-size: 0.88rem; }
+    .proj-3d { width: 100%; height: 230px; display: block; background: radial-gradient(circle at 50% 40%, #24272d, #16181c 70%); cursor: grab; --poster-color: transparent; }
+    .proj-3d:active { cursor: grabbing; }
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <script type="module">
@@ -765,6 +767,18 @@
 
       <h3 class="int-sub">Personal Projects</h3>
       <div class="proj-grid">
+        <!-- 个人项目 1：深蹲架（可交互 3D 模型）。描述/状态待用户提供 -->
+        <div class="proj-card fade-in">
+          <model-viewer class="proj-3d" src="models/squat-rack.glb" alt="Interactive 3D CAD model of a squat rack I designed in Onshape"
+            camera-controls disable-zoom disable-pan auto-rotate auto-rotate-delay="0" rotation-per-second="15deg"
+            interaction-prompt="none" camera-orbit="35deg 70deg auto" environment-image="neutral" exposure="1.05" loading="lazy">
+          </model-viewer>
+          <div class="proj-body">
+            <h3 class="proj-title">Squat Rack</h3>
+            <p class="proj-desc">Designed in Onshape. Drag the model to rotate it.</p>
+            <div class="pill-row"><span class="pill">Onshape</span></div>
+          </div>
+        </div>
         <a class="proj-card fade-in" href="https://github.com/Yunyang599" target="_blank">
           <img src="Images/Interests/portfolio.jpg" alt="Screenshot of this portfolio website" />
           <div class="proj-body">
@@ -774,16 +788,6 @@
             <div class="pill-row"><span class="pill">HTML / CSS / JS</span><span class="pill">GitHub</span></div>
           </div>
         </a>
-        <!-- ↓ 占位卡：等用户提供个人项目后替换（复制上面的 proj-card） -->
-        <div class="proj-card proj-pending fade-in">
-          <div class="proj-img-ph">Project photo</div>
-          <div class="proj-body">
-            <h3 class="proj-title muted-t">[Project name]</h3>
-            <span class="status-tag pending">[Status]</span>
-            <p class="proj-desc">[One or two lines: what it is and what you built]</p>
-            <div class="pill-row"><span class="pill">[Tool]</span></div>
-          </div>
-        </div>
       </div>
 
       <div class="ind-h-divider" style="margin:2.5rem 0 2rem"></div>
