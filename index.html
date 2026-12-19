@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yunyang Liu — Robotics Engineer</title>
+  <title>Yunyang Liu — Robotics &amp; Mechatronics Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <style>
@@ -185,6 +185,69 @@
     .contact-value { font-size: 13px; color: var(--text-secondary); transition: color 0.2s; }
     .contact-value:hover { color: var(--accent); }
 
+    /* SECTION INTRO（大标题 + 副标题） */
+    .section-head { margin-bottom: 2.5rem; }
+    .section-head .section-label { margin-bottom: 0.75rem; }
+    .section-title { font-size: 1.6rem; font-weight: 300; letter-spacing: -0.01em; }
+    .section-sub { color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.4rem; max-width: 560px; }
+    .sub-label {
+      font-family: var(--font-mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--text-muted); margin: 3rem 0 1rem;
+    }
+
+    /* HERO SOCIALS */
+    .hero-socials { display: flex; gap: 10px; margin-top: 1.75rem; }
+    .social-icon {
+      width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .social-icon:hover { color: var(--accent); border-color: var(--accent); }
+    .social-icon svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* INDUSTRIAL EXPERIENCE（时间线） */
+    .exp-company {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .exp-role { font-size: 1.15rem; font-weight: 500; }
+    .exp-meta { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+    .timeline { border-left: 1px solid var(--border); margin-left: 4px; display: flex; flex-direction: column; gap: 1.25rem; }
+    .exp-item { position: relative; padding-left: 1.75rem; }
+    .exp-item::before {
+      content: ''; position: absolute; left: -5px; top: 2.1rem;
+      width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
+    }
+    .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem 2rem; }
+    .exp-card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .exp-title { font-size: 1rem; font-weight: 500; }
+    .exp-date { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
+
+    /* INTERESTS */
+    .interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 640px) { .interest-grid { grid-template-columns: 1fr; } }
+    .interest-col-title {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;
+    }
+    .interest-col-title::before { content: ''; width: 14px; height: 1px; background: var(--accent); }
+    .interest-list { display: flex; flex-direction: column; gap: 10px; }
+    .interest-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.1rem 1.25rem; transition: border-color 0.2s;
+    }
+    a.interest-item:hover { border-color: var(--text-muted); }
+    .interest-name { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .interest-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.7rem; }
+    .interest-item.placeholder { border-style: dashed; background: transparent; }
+    .interest-item.placeholder .interest-name, .interest-item.placeholder .interest-desc { color: var(--text-muted); }
+
+    /* CONTACT */
+    .contact-cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+    @media (max-width: 640px) { .contact-cta { grid-template-columns: 1fr; gap: 2rem; } }
+    .contact-big { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 300; line-height: 1.2; margin-bottom: 1rem; }
+    .contact-big em { font-style: normal; color: var(--accent); }
+
     /* FOOTER */
     footer { border-top: 1px solid var(--border); padding: 2rem 0; }
     .footer-inner {
@@ -216,7 +279,8 @@
 
     /* HERO 机械臂线稿 */
     #hero { position: relative; overflow: hidden; }
-    #hero .container > *:not(.hero-art) { position: relative; z-index: 1; }
+    #hero .container > *:not(.hero-art):not(.hero-3d-hint) { position: relative; z-index: 1; }
+    .hero-3d { z-index: 2; }
     .hero-art {
       position: absolute; right: calc(4vw + 88px); top: 52%; transform: translateY(-50%);
       width: min(34vw, 640px); opacity: 0.85; pointer-events: none;
@@ -226,124 +290,233 @@
     @media (max-width: 760px) {
       .hero-art { position: static; transform: none; display: block; width: 80%; max-width: 360px; margin: 0 auto 1.5rem; opacity: 1; }
     }
+    /* TABS：每个 section 是一个独立 tab，同时只显示一个 */
+    section[data-tab] { display: none; border-top: none; min-height: calc(100vh - 56px - 70px); }
+    section[data-tab].active { display: block; animation: tabIn 0.35s ease; }
+    @keyframes tabIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .nav-links a.active { color: var(--accent); }
+    .nav-links a.active::after {
+      content: ''; display: block; height: 1px; background: var(--accent); margin-top: 3px;
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: flex; gap: 1.1rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-inner { gap: 1rem; }
+    }
+    /* HERO 副标题 + 核心能力卡片 */
+    .hero-tagline { font-family: var(--font-mono); font-size: 0.95rem; color: var(--text-primary); margin: -0.5rem 0 1.5rem; letter-spacing: 0.02em; }
+    .hero-desc + .hero-desc { margin-top: -1.25rem; }
+    .cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 3rem; }
+    @media (max-width: 860px) { .cap-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .cap-grid { grid-template-columns: 1fr; } }
+    .cap-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem; transition: border-color 0.2s, transform 0.2s;
+    }
+    .cap-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .cap-card svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.75rem; }
+    .cap-title { font-size: 0.92rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .cap-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; }
+    
+    /* 卡片在下方，线稿固定在右上，不再随 Hero 高度居中 */
+    .hero-art { top: 8rem; transform: none; width: min(30vw, 500px); }
+    #hero h1 em { font-size: 0.58em; display: inline-block; margin-top: 0.35rem; letter-spacing: -0.01em; }
+    /* HERO 3D 模型 */
+    .hero-3d {
+      height: min(36vw, 520px); pointer-events: auto; opacity: 1; cursor: grab;
+      background: transparent; --poster-color: transparent;
+      -webkit-mask-image: none; mask-image: none;
+    }
+    .hero-3d:active { cursor: grabbing; }
+    .hero-3d-hint {
+      position: absolute; right: calc(4vw + 88px); top: calc(8rem + min(36vw, 520px));
+      width: min(30vw, 500px); text-align: center;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-muted);
+    }
+    @media (max-width: 760px) {
+      .hero-3d { width: 100%; max-width: 420px; height: 340px; }
+      .hero-3d-hint { position: static; width: auto; margin: -1rem 0 1.5rem; }
+    }
+    /* ABOUT 重设计 */
+    .about-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
+    @media (max-width: 760px) { .about-layout { grid-template-columns: 1fr; gap: 2rem; } }
+    .about-story p { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.85; }
+    .about-story p + p { margin-top: 1.1rem; }
+    .about-story .about-lead {
+      color: var(--text-primary); font-size: 1.3rem; font-weight: 300; line-height: 1.5;
+      padding-left: 1rem; border-left: 2px solid var(--accent);
+    }
+    .about-facts { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 1.5rem; }
+    .fact { display: flex; flex-direction: column; gap: 4px; padding: 1rem 0; }
+    .fact + .fact { border-top: 1px solid var(--border); }
+    .fact-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+    .fact-value { font-size: 0.9rem; color: var(--text-primary); line-height: 1.55; }
+    .fact-sub { color: var(--text-muted); font-size: 0.82rem; }
+    .philo-title { font-size: 1.15rem; font-weight: 400; margin: 4rem 0 1.25rem; }
+    .philo-grid { margin-top: 0; grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 480px) { .philo-grid { grid-template-columns: 1fr; } }
   </style>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script type="module">
+    // Draco 解码器自托管在 js/draco/，不依赖外部 CDN
+    customElements.whenDefined('model-viewer').then(() => {
+      customElements.get('model-viewer').dracoDecoderLocation = new URL('js/draco/', location.href).href;
+    });
+  </script>
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
     <div class="nav-inner">
-      <span class="nav-logo">YL</span>
+      <a class="nav-logo" href="#home">YL</a>
       <ul class="nav-links">
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#academic">Academic</a></li>
+        <li><a href="#industry">Industry</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section id="hero">
+  <section id="hero" data-tab="home">
     <div class="container">
-      <img class="hero-art" src="Images/hero-arm-line.png" alt="7-DoF robotic arm CAD line drawing" />
-      <div class="hero-tag">Open to robotics opportunities · SF Bay Area</div>
-      <h1>Yunyang Liu<br /><em>Robotics Engineer</em></h1>
+      <!-- 可交互 3D 模型：拖动旋转，自动慢转；加载前/失败时显示原线稿 -->
+      <model-viewer class="hero-art hero-3d" src="models/7dof-arm.glb"
+        alt="Interactive 3D CAD model of my 7-DoF robotic arm"
+        camera-controls disable-zoom disable-pan auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+        interaction-prompt="none" camera-orbit="-35deg 75deg auto" field-of-view="21deg"
+        environment-image="neutral" exposure="1.05" shadow-intensity="0" loading="eager">
+        <img slot="poster" src="Images/hero-arm-line.png" alt="" style="width:100%;height:100%;object-fit:contain" />
+      </model-viewer>
+      <p class="hero-3d-hint">Drag to rotate · 7-DoF arm CAD</p>
+      <div class="hero-tag">Open to Engineering Opportunities · SF Bay Area</div>
+      <h1>Yunyang Liu<br /><em>Robotics &amp; Mechatronics Engineer</em></h1>
+      <p class="hero-tagline">From Concept to Functional Systems.</p>
       <p class="hero-desc">
-        Robotics engineer who takes systems from CAD to working hardware: 3D-printed mechanisms, servo-driven joints, sensor integration, and real-time embedded control on STM32. I led the mechanical design of a 7-DoF assistive arm and built a gesture-controlled manipulator, and I bring industry experience in automation equipment integration and process validation to every build.
-
+        Hands-on engineer with experience in robotics, mechanical design, embedded systems, and manufacturing automation. I specialize in taking engineering projects from concept to functional hardware, integrating mechanical systems, software, and controls to solve real-world problems.
+      </p>
+      <p class="hero-desc">
+        My experience spans robotic system development, equipment integration, production line development, and engineering process optimization.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="Yunyang_Resume.pdf" download target="_blank">Download Resume ↓</a>
-        <a class="btn btn-secondary" href="#projects">View Projects →</a>
+        <a class="btn btn-secondary" href="#academic">View Projects →</a>
       </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <p class="section-label">Skills</p>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <p class="skill-group-title">Process Engineering</p>
-          <div class="skill-tags">
-            <span class="tag">NPI</span>
-            <span class="tag">Design of Experiments (DOE)</span>
-            <span class="tag">Process Development &amp; Validation</span>
-            <span class="tag">Yield Improvement</span>
-          </div>
+      <!-- 首屏社交图标：访客不用滚动就能联系 -->
+      <div class="hero-socials">
+        <a class="social-icon" href="mailto:yunyangliu599@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2 .9V18h16V6.4l-8 5.6-8-5.6ZM18.3 6H5.7L12 10.4 18.3 6Z"/></svg>
+        </a>
+        <a class="social-icon" href="https://github.com/Yunyang599" target="_blank" aria-label="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.3-1.69-1.3-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="social-icon" href="https://linkedin.com/in/yunyang-liu-4765b627a" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+      </div>
+      <!-- 核心能力 4 卡片 -->
+      <div class="cap-grid">
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M2 13v2M22 13v2"/></svg>
+          <p class="cap-title">Robotics &amp; Controls</p>
+          <p class="cap-desc">Robotic manipulators, motion control, system integration</p>
         </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Failure Analysis &amp; Quality</p>
-          <div class="skill-tags">
-            <span class="tag">Failure Analysis (FA)</span>
-            <span class="tag">Root Cause Analysis (RCA)</span>
-            <span class="tag">X-ray Inspection</span>
-            <span class="tag">Functional Test Validation</span>
-          </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+          <p class="cap-title">Mechanical Design</p>
+          <p class="cap-desc">CAD, rapid prototyping, mechanical assemblies</p>
         </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Manufacturing &amp; Automation</p>
-          <div class="skill-tags">
-            <span class="tag">Production Line Development</span>
-            <span class="tag">Equipment Integration</span>
-            <span class="tag">Automated Dispensing</span>
-            <span class="tag">Laser Processing</span>
-            <span class="tag">BGA Rework</span>
-          </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+          <p class="cap-title">Embedded Systems</p>
+          <p class="cap-desc">STM32, C/C++, sensor integration</p>
         </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Mechanical Design</p>
-          <div class="skill-tags">
-            <span class="tag">SOLIDWORKS</span>
-            <span class="tag">Onshape</span>
-            <span class="tag">Tolerance Analysis</span>
-            <span class="tag">Fixture Design</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Prototyping</p>
-          <div class="skill-tags">
-            <span class="tag">FDM 3D Printing</span>
-            <span class="tag">Laser Cutting</span>
-            <span class="tag">Prototype Assembly &amp; Validation</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Robotics &amp; Embedded</p>
-          <div class="skill-tags">
-            <span class="tag">Electromechanical Integration</span>
-            <span class="tag">Motion Control</span>
-            <span class="tag">Sensor Integration</span>
-            <span class="tag">Embedded Firmware (STM32 / ESP32)</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Programming &amp; Protocols</p>
-          <div class="skill-tags">
-            <span class="tag">C/C++</span>
-            <span class="tag">Python</span>
-            <span class="tag">MATLAB</span>
-            <span class="tag">UART / SPI / I2C</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <p class="skill-group-title">Tools</p>
-          <div class="skill-tags">
-            <span class="tag">Oscilloscope</span>
-            <span class="tag">Multimeter</span>
-            <span class="tag">Git</span>
-            <span class="tag">Claude Code</span>
-          </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h4l2 16H2Z"/><path d="M7 17h1M11 17h1M15 17h1"/></svg>
+          <p class="cap-title">Manufacturing &amp; Automation</p>
+          <p class="cap-desc">Equipment integration, process development, DOE and validation</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
+
+
+
+  <!-- ABOUT ME -->
+  <section id="about" data-tab="about">
     <div class="container">
-      <p class="section-label">Projects</p>
+      <div class="section-head">
+        <p class="section-label">About</p>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-story">
+          <p class="about-lead">I'm a hands-on engineer based in the San Francisco Bay Area, passionate about building physical systems that solve real-world problems.</p>
+          <p>I enjoy taking ownership of engineering projects, from initial concepts and prototyping to system integration, troubleshooting, and validation. My industry experience has also developed my ability to coordinate technical projects, manage resources, and collaborate with customers, vendors, and engineering teams.</p>
+          <p>I believe great engineering requires not only technical knowledge, but also curiosity, adaptability, and the ability to turn ideas into reliable solutions.</p>
+        </div>
+
+        <!-- 快速背景卡：信息来自简历 -->
+        <aside class="about-facts">
+          <div class="fact">
+            <span class="fact-label">Education</span>
+            <span class="fact-value">B.S. Robotics Engineering<br />Minor in Electrical Engineering<br /><span class="fact-sub">UC Santa Cruz</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Currently</span>
+            <span class="fact-value">Mechatronics Engineer<br /><span class="fact-sub">Fremont, CA</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Based in</span>
+            <span class="fact-value">San Francisco Bay Area</span>
+          </div>
+          <div class="fact">
+            <span class="fact-label">Focus</span>
+            <span class="fact-value">Robotics · Mechanical Design · Embedded · Automation</span>
+          </div>
+        </aside>
+      </div>
+
+      <h3 class="philo-title">My Engineering Philosophy</h3>
+      <div class="cap-grid philo-grid">
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+          <p class="cap-title">Full Ownership</p>
+          <p class="cap-desc">Take responsibility from concept through execution and validation.</p>
+        </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>
+          <p class="cap-title">Hands-on Problem Solving</p>
+          <p class="cap-desc">Learn through building, testing, and iteration.</p>
+        </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.6 5.2M12 12l5.6 5.2"/></svg>
+          <p class="cap-title">System-Level Thinking</p>
+          <p class="cap-desc">Connect mechanical, electrical, and software components into functional systems.</p>
+        </div>
+        <div class="cap-card">
+          <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+          <p class="cap-title">Continuous Improvement</p>
+          <p class="cap-desc">Use data and experiments to improve reliability and performance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMIC -->
+  <section id="academic" data-tab="academic">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">01 · Academic</p>
+        <h2 class="section-title">Academic Projects</h2>
+        <p class="section-sub">Robotics coursework and capstone builds at UC Santa Cruz.</p>
+      </div>
       <div class="projects-list">
 
         <!-- PROJECT 1 — 7 DoF -->
@@ -512,21 +685,229 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about">
+  <!-- INDUSTRIAL EXPERIENCE -->
+  <section id="industry" data-tab="industry">
     <div class="container">
-      <p class="section-label">About</p>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm a robotics and mechatronics engineer with a B.S. in Robotics Engineering and a minor in Electrical Engineering from UC Santa Cruz. I work where mechanical design meets embedded control: parametric CAD, rapid prototyping, servo and motor control, and sensor integration, carried through testing and validation until the hardware performs reliably.
-          </p>
-          <p>
-            Professionally, I integrate automation equipment, develop and validate manufacturing processes, and lead failure analysis and DOE on production hardware. That work shapes how I build robots: designing for repeatability, measuring before changing, and treating every failure as data.
-          </p>
-          <p>
-            I'm interested in robotics, mechatronics, and hardware engineering roles focused on building physical systems that work outside the lab.
-          </p>
+      <div class="section-head">
+        <p class="section-label">02 · Industry</p>
+        <h2 class="section-title">Industrial Experience</h2>
+        <p class="section-sub">Hands-on engineering on real production hardware: process development, automation equipment, and failure analysis.</p>
+      </div>
+
+      <div class="exp-company fade-in">
+        <!-- 公司名暂不显示；需要的话加在 exp-role 后面 -->
+        <span class="exp-role">Mechatronics Engineer</span>
+        <span class="exp-meta">Fremont, CA · May 2026 – Present</span>
+      </div>
+
+      <div class="timeline">
+
+        <!-- ROLE A — GPU FA & Repair -->
+        <div class="exp-item fade-in">
+          <div class="exp-card">
+            <div class="exp-card-head">
+              <h3 class="exp-title">High-Performance GPU Failure Analysis &amp; Repair</h3>
+              <span class="exp-date">Jun 2026 – Present</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat"><span class="stat-value">$400K+</span><span class="stat-label">Hardware Value Recovered</span></div>
+              <div class="stat"><span class="stat-value">85</span><span class="stat-label">GPUs Repaired</span></div>
+              <div class="stat"><span class="stat-value">86%</span><span class="stat-label">Overall Success Rate</span></div>
+              <div class="stat"><span class="stat-value">~94%</span><span class="stat-label">TIM Repair Test Pass Rate</span></div>
+            </div>
+            <ul class="project-bullets">
+              <li>Co-built a GPU repair production line from scratch within a two-person engineering team, driving equipment integration, process development, production qualification, and standardized repair workflows.</li>
+              <li>Performed failure analysis on defective GPUs and ran DOE to identify optimal repair materials, achieving a 90% repair success rate; every unit validated through AI server functional testing.</li>
+              <li>Optimized automated Thermal Interface Material (TIM) dispensing parameters (speed, pressure, time, volume) for a ~94% functional test pass rate on TIM repairs.</li>
+              <li>Developed a repair traceability system centralizing FA, inspection data, repair history, and validation results for end-to-end quality tracking.</li>
+              <li>Established standardized repair procedures, trained two engineers, and worked on-site with customers, project leads, and equipment vendors to keep production on track.</li>
+            </ul>
+            <div class="project-tags" style="margin-top:1.25rem">
+              <span class="project-tag">Failure Analysis</span>
+              <span class="project-tag">DOE</span>
+              <span class="project-tag">BGA Rework</span>
+              <span class="project-tag">X-ray Inspection</span>
+              <span class="project-tag">TIM Dispensing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROLE B — R&D Process / NPI -->
+        <div class="exp-item fade-in">
+          <div class="exp-card">
+            <div class="exp-card-head">
+              <h3 class="exp-title">R&amp;D Process Development &amp; Early-Stage NPI</h3>
+              <span class="exp-date">May 2026 – Jul 2026</span>
+            </div>
+            <div class="project-stats">
+              <div class="stat"><span class="stat-value">10+</span><span class="stat-label">Samples Evaluated Daily</span></div>
+              <div class="stat"><span class="stat-value">−20%</span><span class="stat-label">Equipment Downtime</span></div>
+              <div class="stat"><span class="stat-value">−40%</span><span class="stat-label">Sample Fabrication Time</span></div>
+            </div>
+            <ul class="project-bullets">
+              <li>Designed and ran DOE for early-stage NPI across multiple process parameters and material combinations to find optimal manufacturing conditions.</li>
+              <li>Improved reliability of an Axxon MYT50L automated dispensing system by diagnosing failures and optimizing parameters, cutting downtime by 20%.</li>
+              <li>Integrated a Keyence ML-Z9600 3-axis laser system with custom fixtures and cutting programs, reducing sample fabrication time by 40% with better cut quality.</li>
+              <li>Translated customer requirements into engineering experiments and documented results linking process parameters to quality and inspection outcomes.</li>
+            </ul>
+            <div class="project-tags" style="margin-top:1.25rem">
+              <span class="project-tag">NPI</span>
+              <span class="project-tag">Automated Dispensing</span>
+              <span class="project-tag">Laser Processing</span>
+              <span class="project-tag">Fixture Design</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests" data-tab="interests">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">03 · Interests</p>
+        <h2 class="section-title">Things I Build for Fun</h2>
+        <p class="section-sub">Side projects outside class and work: mechanical builds on one side, software on the other.</p>
+      </div>
+
+      <div class="interest-grid">
+
+        <!-- MECHANICAL -->
+        <div class="fade-in">
+          <p class="interest-col-title">Mechanical</p>
+          <div class="interest-list">
+            <!-- ↓ 复制这个块添加机械作品；有链接就把 div 换成 <a href="..."> -->
+            <div class="interest-item placeholder">
+              <p class="interest-name">[Mechanical project name]</p>
+              <p class="interest-desc">[One line: what it is and what you learned]</p>
+              <div class="project-tags"><span class="project-tag">[Tool]</span></div>
+            </div>
+            <div class="interest-item placeholder">
+              <p class="interest-name">[Mechanical project name]</p>
+              <p class="interest-desc">[One line: what it is and what you learned]</p>
+              <div class="project-tags"><span class="project-tag">[Tool]</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SOFTWARE -->
+        <div class="fade-in">
+          <p class="interest-col-title">Software</p>
+          <div class="interest-list">
+            <a class="interest-item" href="https://github.com/Yunyang599" target="_blank">
+              <p class="interest-name">This Portfolio Site ↗</p>
+              <p class="interest-desc">Hand-built static site hosted on GitHub Pages, developed with AI-assisted coding.</p>
+              <div class="project-tags">
+                <span class="project-tag">HTML / CSS / JS</span>
+                <span class="project-tag">GitHub Pages</span>
+                <span class="project-tag">Claude Code</span>
+              </div>
+            </a>
+            <!-- ↓ 复制这个块添加软件作品 -->
+            <div class="interest-item placeholder">
+              <p class="interest-name">[Software project name]</p>
+              <p class="interest-desc">[One line: what it does]</p>
+              <div class="project-tags"><span class="project-tag">[Language]</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" data-tab="skills">
+    <div class="container">
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <p class="skill-group-title">Process Engineering</p>
+          <div class="skill-tags">
+            <span class="tag">NPI</span>
+            <span class="tag">Design of Experiments (DOE)</span>
+            <span class="tag">Process Development &amp; Validation</span>
+            <span class="tag">Yield Improvement</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Failure Analysis &amp; Quality</p>
+          <div class="skill-tags">
+            <span class="tag">Failure Analysis (FA)</span>
+            <span class="tag">Root Cause Analysis (RCA)</span>
+            <span class="tag">X-ray Inspection</span>
+            <span class="tag">Functional Test Validation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Manufacturing &amp; Automation</p>
+          <div class="skill-tags">
+            <span class="tag">Production Line Development</span>
+            <span class="tag">Equipment Integration</span>
+            <span class="tag">Automated Dispensing</span>
+            <span class="tag">Laser Processing</span>
+            <span class="tag">BGA Rework</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Mechanical Design</p>
+          <div class="skill-tags">
+            <span class="tag">SOLIDWORKS</span>
+            <span class="tag">Onshape</span>
+            <span class="tag">Tolerance Analysis</span>
+            <span class="tag">Fixture Design</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Prototyping</p>
+          <div class="skill-tags">
+            <span class="tag">FDM 3D Printing</span>
+            <span class="tag">Laser Cutting</span>
+            <span class="tag">Prototype Assembly &amp; Validation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Robotics &amp; Embedded</p>
+          <div class="skill-tags">
+            <span class="tag">Electromechanical Integration</span>
+            <span class="tag">Motion Control</span>
+            <span class="tag">Sensor Integration</span>
+            <span class="tag">Embedded Firmware (STM32 / ESP32)</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Programming &amp; Protocols</p>
+          <div class="skill-tags">
+            <span class="tag">C/C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">MATLAB</span>
+            <span class="tag">UART / SPI / I2C</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-title">Tools</p>
+          <div class="skill-tags">
+            <span class="tag">Oscilloscope</span>
+            <span class="tag">Multimeter</span>
+            <span class="tag">Git</span>
+            <span class="tag">Claude Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-tab="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <div class="contact-cta">
+        <div>
+          <h2 class="contact-big">Let's build something <em>that moves.</em></h2>
+          <p class="section-sub" style="margin-bottom:1.75rem">Open to robotics, mechatronics, and hardware engineering roles. The fastest way to reach me is email.</p>
+          <a class="btn btn-primary" href="mailto:yunyangliu599@gmail.com">Email Me →</a>
         </div>
         <ul class="contact-list">
           <li class="contact-item">
@@ -540,6 +921,10 @@
           <li class="contact-item">
             <span class="contact-label">LinkedIn</span>
             <a class="contact-value" href="https://linkedin.com/in/yunyang-liu-4765b627a" target="_blank">yunyang-liu-4765b627a</a>
+          </li>
+          <li class="contact-item">
+            <span class="contact-label">Resume</span>
+            <a class="contact-value" href="Yunyang_Resume.pdf" target="_blank">Yunyang_Resume.pdf</a>
           </li>
           <li class="contact-item">
             <span class="contact-label">Location</span>
@@ -571,6 +956,19 @@
       { threshold: 0.1 }
     );
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    // TABS：根据 URL hash 切换显示的 section（#about、#academic ...），支持浏览器前进/后退
+    const tabs = [...document.querySelectorAll('section[data-tab]')];
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    function showTab() {
+      const id = location.hash.slice(1);
+      const target = tabs.find(t => t.dataset.tab === id) ? id : 'home';
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === target));
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + target));
+      document.querySelectorAll('section.active .fade-in').forEach(el => el.classList.add('visible'));
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', showTab);
+    showTab();
   </script>
 
 </body>
