@@ -495,6 +495,9 @@
     .proj-3d[data-viewer] { position: relative; }
     .viewer-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
     .hero-3d-hint { line-height: 1.6; }
+    .proj-role { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 500; color: var(--accent); margin: -0.15rem 0 0.6rem; }
+    .proj-role svg { width: 15px; height: 15px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; }
+    .proj-pills { margin-bottom: 1rem; }
   </style>
   <!-- 3D：自托管 three.js（js/three/），模型交互代码在 js/viewer3d.js -->
   <script type="importmap">{"imports":{"three":"./js/three/three.module.min.js","three/addons/":"./js/three/addons/"}}</script>
@@ -685,7 +688,9 @@
           <div class="proj-body">
             <h3 class="proj-title">Gesture-Controlled Robotic Arm</h3>
             <p class="proj-meta">ECE 167 · Embedded Systems</p>
+            <p class="proj-role"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mechanical Design &amp; Embedded Development</p>
             <p class="proj-desc">Real-time robotic control using IMU and flex sensors.</p>
+            <div class="pill-row proj-pills"><span class="pill">STM32</span><span class="pill">IMU</span><span class="pill">Flex Sensor</span><span class="pill">PWM</span><span class="pill">Onshape</span></div>
             <span class="view-link">View Project →</span>
           </div>
         </a>
@@ -694,7 +699,9 @@
           <div class="proj-body">
             <h3 class="proj-title">Autonomous Card Dispensing Robot</h3>
             <p class="proj-meta">ECE 118 · Mechatronics</p>
+            <p class="proj-role"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mechanical Design &amp; System Integration</p>
             <p class="proj-desc">Sensor-driven autonomous system using hierarchical state machines.</p>
+            <div class="pill-row proj-pills"><span class="pill">PIC32</span><span class="pill">HSM / FSM</span><span class="pill">Ultrasonic</span><span class="pill">Laser Cutting</span><span class="pill">L298 H-bridge</span></div>
             <span class="view-link">View Project →</span>
           </div>
         </a>
