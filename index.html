@@ -337,24 +337,29 @@
       .hero-3d { width: 100%; max-width: 420px; height: 340px; }
       .hero-3d-hint { position: static; width: auto; margin: -1rem 0 1.5rem; }
     }
-    /* ABOUT 重设计 */
-    .about-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: start; }
-    @media (max-width: 760px) { .about-layout { grid-template-columns: 1fr; gap: 2rem; } }
-    .about-story p { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.85; }
-    .about-story p + p { margin-top: 1.1rem; }
-    .about-story .about-lead {
-      color: var(--text-primary); font-size: 1.3rem; font-weight: 300; line-height: 1.5;
-      padding-left: 1rem; border-left: 2px solid var(--accent);
-    }
-    .about-facts { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 1.5rem; }
-    .fact { display: flex; flex-direction: column; gap: 4px; padding: 1rem 0; }
-    .fact + .fact { border-top: 1px solid var(--border); }
-    .fact-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
-    .fact-value { font-size: 0.9rem; color: var(--text-primary); line-height: 1.55; }
-    .fact-sub { color: var(--text-muted); font-size: 0.82rem; }
-    .philo-title { font-size: 1.15rem; font-weight: 400; margin: 4rem 0 1.25rem; }
-    .philo-grid { margin-top: 0; grid-template-columns: repeat(2, 1fr); }
+    /* ABOUT（按用户给的版式） */
+    .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2.25rem 2rem 2rem; }
+    .about-card .section-label { font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.02em; margin-bottom: 1.5rem; }
+    .about-top { display: grid; grid-template-columns: 340px 1fr; gap: 2rem; align-items: center; }
+    @media (max-width: 760px) { .about-top { grid-template-columns: 1fr; } }
+    .about-profile { align-self: start; }
+    .about-photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .profile-name { font-size: 1.35rem; font-weight: 500; margin-top: 1.1rem; }
+    .profile-role { color: var(--text-secondary); font-size: 0.98rem; margin-top: 0.4rem; }
+    .profile-loc { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.98rem; margin-top: 0.5rem; }
+    .profile-loc svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.8; }
+    .about-heading { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 1rem; }
+    .about-intro p { color: var(--text-secondary); font-size: 1rem; line-height: 1.75; }
+    .about-intro p + p { margin-top: 0.9rem; }
+    .about-intro .about-motto { color: var(--accent); font-weight: 500; }
+    .about-divider { height: 1px; background: var(--border); margin: 2.25rem 0 2rem; }
+    .philo-title { font-size: 1.35rem; font-weight: 500; margin-bottom: 1.25rem; }
+    .philo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 480px) { .philo-grid { grid-template-columns: 1fr; } }
+    .philo-card { border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.1rem 1.25rem; transition: border-color 0.2s; }
+    .philo-card:hover { border-color: var(--accent); }
+    .philo-card svg { width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.9rem; }
+    .philo-card p { font-size: 1.02rem; font-weight: 500; }
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <script type="module">
@@ -450,60 +455,47 @@
   <!-- ABOUT ME -->
   <section id="about" data-tab="about">
     <div class="container">
-      <div class="section-head">
-        <p class="section-label">About</p>
-        <h2 class="section-title">About Me</h2>
-      </div>
+      <div class="about-card">
+        <p class="section-label">About Me</p>
 
-      <div class="about-layout">
-        <div class="about-story">
-          <p class="about-lead">I'm a hands-on engineer based in the San Francisco Bay Area, passionate about building physical systems that solve real-world problems.</p>
-          <p>I enjoy taking ownership of engineering projects, from initial concepts and prototyping to system integration, troubleshooting, and validation. My industry experience has also developed my ability to coordinate technical projects, manage resources, and collaborate with customers, vendors, and engineering teams.</p>
-          <p>I believe great engineering requires not only technical knowledge, but also curiosity, adaptability, and the ability to turn ideas into reliable solutions.</p>
+        <div class="about-top">
+          <div class="about-profile">
+            <img class="about-photo" src="Images/headshot.jpg" alt="Yunyang Liu headshot" />
+            <p class="profile-name">Yunyang Liu</p>
+            <p class="profile-role">Robotics &amp; Mechatronics Engineer</p>
+            <p class="profile-loc">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              San Francisco Bay Area
+            </p>
+          </div>
+          <div class="about-intro">
+            <h2 class="about-heading">A little about me.</h2>
+            <p>I'm a hands-on engineer passionate about building physical systems that solve real-world problems.</p>
+            <p>I enjoy taking ownership of engineering projects, from initial concepts and prototyping to system integration, troubleshooting, and validation.</p>
+            <p class="about-motto">Design. Build. Test. Improve.</p>
+          </div>
         </div>
 
-        <!-- 快速背景卡：信息来自简历 -->
-        <aside class="about-facts">
-          <div class="fact">
-            <span class="fact-label">Education</span>
-            <span class="fact-value">B.S. Robotics Engineering<br />Minor in Electrical Engineering<br /><span class="fact-sub">UC Santa Cruz</span></span>
-          </div>
-          <div class="fact">
-            <span class="fact-label">Currently</span>
-            <span class="fact-value">Mechatronics Engineer<br /><span class="fact-sub">Fremont, CA</span></span>
-          </div>
-          <div class="fact">
-            <span class="fact-label">Based in</span>
-            <span class="fact-value">San Francisco Bay Area</span>
-          </div>
-          <div class="fact">
-            <span class="fact-label">Focus</span>
-            <span class="fact-value">Robotics · Mechanical Design · Embedded · Automation</span>
-          </div>
-        </aside>
-      </div>
+        <div class="about-divider"></div>
 
-      <h3 class="philo-title">My Engineering Philosophy</h3>
-      <div class="cap-grid philo-grid">
-        <div class="cap-card">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-          <p class="cap-title">Full Ownership</p>
-          <p class="cap-desc">Take responsibility from concept through execution and validation.</p>
-        </div>
-        <div class="cap-card">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>
-          <p class="cap-title">Hands-on Problem Solving</p>
-          <p class="cap-desc">Learn through building, testing, and iteration.</p>
-        </div>
-        <div class="cap-card">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.6 5.2M12 12l5.6 5.2"/></svg>
-          <p class="cap-title">System-Level Thinking</p>
-          <p class="cap-desc">Connect mechanical, electrical, and software components into functional systems.</p>
-        </div>
-        <div class="cap-card">
-          <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-          <p class="cap-title">Continuous Improvement</p>
-          <p class="cap-desc">Use data and experiments to improve reliability and performance.</p>
+        <h3 class="philo-title">My Engineering Philosophy</h3>
+        <div class="philo-grid">
+          <div class="philo-card">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+            <p>Full Ownership</p>
+          </div>
+          <div class="philo-card">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>
+            <p>Hands-on Problem Solving</p>
+          </div>
+          <div class="philo-card">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12l-5.6 5.2M12 12l5.6 5.2"/></svg>
+            <p>System-Level Thinking</p>
+          </div>
+          <div class="philo-card">
+            <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+            <p>Continuous Improvement</p>
+          </div>
         </div>
       </div>
     </div>
