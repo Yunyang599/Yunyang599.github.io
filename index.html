@@ -469,6 +469,27 @@
       background: rgba(14,15,17,0.72); border: 1px solid rgba(200,240,64,0.25); padding: 4px 10px; border-radius: 99px;
     }
     .rotate-hint svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .agent-cover { height: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 1.25rem; align-items: center;
+      background: radial-gradient(circle at 50% 40%, #24272d, #16181c 70%); }
+    .agent-tile { height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem;
+      border: 1px solid var(--border); border-radius: 10px; background: rgba(14,15,17,0.55); transition: border-color 0.2s, transform 0.2s; }
+    .agent-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .agent-tile svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .agent-tile span { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); text-align: center; }
+    .proj-title + .proj-desc { margin-top: 0.6rem; }
+    .repo-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 1rem; }
+    .repo-links a { font-size: 0.85rem; color: var(--accent); }
+    .repo-links a:hover { text-decoration: underline; }
+    @media (max-width: 760px) { .agent-cover { height: auto; } .agent-tile { height: 110px; } }
+    .tile-live, .tile-code { font-style: normal; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; margin-top: -0.3rem; }
+    .tile-live { color: var(--accent); border: 1px solid rgba(200,240,64,0.3); }
+    .tile-code { color: var(--text-muted); border: 1px solid var(--border); }
+    .demo-btn { border: 1px solid rgba(200,240,64,0.35); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; }
+    .demo-btn:hover { background: rgba(200,240,64,0.08); text-decoration: none !important; }
+    .code-links { margin-top: 0.75rem; font-size: 0.82rem; }
+    .code-links span { color: var(--text-muted); }
+    .code-links a { color: var(--text-secondary) !important; font-size: 0.82rem !important; }
+    .agent-cover-2 { grid-template-columns: repeat(2, minmax(0, 180px)); justify-content: center; }
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <script type="module">
@@ -793,6 +814,33 @@
             <span class="status-tag">Completed &amp; Validated</span>
             <p class="proj-desc">Designed, fabricated, and validated a custom squat rack, from parametric CAD modeling and mechanical assembly design to physical fabrication and functional testing.</p>
             <div class="pill-row"><span class="pill">Onshape</span></div>
+          </div>
+        </div>
+        <!-- 个人项目 2：搜索 Agent（两个 GitHub Pages 在线 demo；内容来自仓库代码） -->
+        <div class="proj-card fade-in">
+          <div class="agent-cover agent-cover-2">
+            <a class="agent-tile" href="https://yunyang599.github.io/Internship_Finder/" target="_blank">
+              <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg>
+              <span>Internship Finder</span><em class="tile-live">Live demo</em>
+            </a>
+            <a class="agent-tile" href="https://yunyang599.github.io/Lenses_Agent/" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span>Lens Advisor</span><em class="tile-live">Live demo</em>
+            </a>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Search Agents</h3>
+            <p class="proj-desc">Browser-based tools that turn a plain-language request into ranked results: a robotics and hardware job finder with skill-based match scoring, and a bilingual (English / Chinese) Fujifilm lens recommender.</p>
+            <div class="pill-row"><span class="pill">JavaScript</span><span class="pill">HTML / CSS</span><span class="pill">GitHub Pages</span></div>
+            <div class="repo-links">
+              <a class="demo-btn" href="https://yunyang599.github.io/Internship_Finder/" target="_blank">Internship Finder · Live Demo ↗</a>
+              <a class="demo-btn" href="https://yunyang599.github.io/Lenses_Agent/" target="_blank">Lens Advisor · Live Demo ↗</a>
+            </div>
+            <div class="repo-links code-links">
+              <span>Code:</span>
+              <a href="https://github.com/Yunyang599/Internship_Finder" target="_blank">Internship_Finder</a>
+              <a href="https://github.com/Yunyang599/Lenses_Agent" target="_blank">Lenses_Agent</a>
+            </div>
           </div>
         </div>
         <a class="proj-card fade-in" href="https://github.com/Yunyang599" target="_blank">
