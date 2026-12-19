@@ -400,6 +400,51 @@
       .feat-media figure { height: 260px; }
       .proj-grid { grid-template-columns: 1fr; }
     }
+    /* INDUSTRY 重设计 */
+    .ind-role-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .ind-role { font-size: 1.25rem; font-weight: 500; }
+    .ind-meta { color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.3rem; }
+    .ind-badge { font-family: var(--font-mono); font-size: 11px; color: var(--accent); background: rgba(200,240,64,0.08); border: 1px solid rgba(200,240,64,0.25); padding: 4px 12px; border-radius: 99px; white-space: nowrap; }
+    .ind-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .ind-card + .ind-card { margin-top: 1.25rem; }
+    .ind-banner { height: 340px; overflow: hidden; }
+    .ind-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+    .ind-body { padding: 1.75rem; }
+    .ind-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+    .ind-title { font-size: 1.35rem; font-weight: 500; letter-spacing: -0.01em; }
+    .ind-date { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+    .ind-tags { color: var(--text-secondary); font-size: 0.92rem; margin: 0.4rem 0 1.25rem; }
+    .ind-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ind-stats-3 { grid-template-columns: repeat(3, 1fr); }
+    .ind-stat { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; }
+    .ind-num { display: block; font-family: var(--font-mono); font-size: 1.6rem; color: var(--accent); line-height: 1.15; }
+    .ind-lbl { display: block; font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.45rem; }
+    .ind-desc { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.7; margin-top: 1.25rem; }
+    .ind-divider { height: 1px; background: var(--border); margin: 1.5rem 0 1.25rem; }
+    .ind-sub { font-size: 1.02rem; font-weight: 500; margin-bottom: 1rem; }
+    .ind-resp { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .ind-resp li { display: flex; align-items: center; gap: 10px; font-size: 0.93rem; }
+    .ind-resp svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 640px) {
+      .ind-banner { height: 220px; }
+      .ind-stats-3 { grid-template-columns: 1fr 1fr; }
+    }
+    /* INDUSTRY 开头卡片 */
+    .ind-header { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem 1.75rem 1.6rem; margin-bottom: 1.25rem; }
+    .ind-h-title { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.01em; }
+    .ind-h-sub { color: var(--text-secondary); font-size: 0.98rem; margin-top: 0.75rem; }
+    .ind-h-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+    .ind-h-role { font-size: 1.35rem; font-weight: 500; color: var(--accent); }
+    .ind-h-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 1rem; color: var(--text-primary); font-size: 0.95rem; }
+    .ind-h-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .ind-h-meta svg { width: 16px; height: 16px; fill: none; stroke: var(--text-secondary); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    /* 开头回到背景上；职责加说明 */
+    .ind-header { background: none; border: none; border-radius: 0; padding: 0; margin-bottom: 2rem; }
+    .ind-resp { gap: 1.1rem; }
+    .ind-resp li { align-items: flex-start; }
+    .ind-resp svg { margin-top: 2px; }
+    .resp-t { font-size: 0.95rem; font-weight: 500; }
+    .resp-d { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; margin-top: 0.2rem; }
   </style>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
   <script type="module">
@@ -620,78 +665,72 @@
   <!-- INDUSTRIAL EXPERIENCE -->
   <section id="industry" data-tab="industry">
     <div class="container">
-      <div class="section-head">
-        <p class="section-label">02 · Industry</p>
-        <h2 class="section-title">Industrial Experience</h2>
-        <p class="section-sub">Hands-on engineering on real production hardware: process development, automation equipment, and failure analysis.</p>
-      </div>
-
-      <div class="exp-company fade-in">
-        <!-- 公司名暂不显示；需要的话加在 exp-role 后面 -->
-        <span class="exp-role">Mechatronics Engineer</span>
-        <span class="exp-meta">Fremont, CA · May 2026 – Present</span>
-      </div>
-
-      <div class="timeline">
-
-        <!-- ROLE A — GPU FA & Repair -->
-        <div class="exp-item fade-in">
-          <div class="exp-card">
-            <div class="exp-card-head">
-              <h3 class="exp-title">High-Performance GPU Failure Analysis &amp; Repair</h3>
-              <span class="exp-date">Jun 2026 – Present</span>
-            </div>
-            <div class="project-stats">
-              <div class="stat"><span class="stat-value">$400K+</span><span class="stat-label">Hardware Value Recovered</span></div>
-              <div class="stat"><span class="stat-value">85</span><span class="stat-label">GPUs Repaired</span></div>
-              <div class="stat"><span class="stat-value">86%</span><span class="stat-label">Overall Success Rate</span></div>
-              <div class="stat"><span class="stat-value">~94%</span><span class="stat-label">TIM Repair Test Pass Rate</span></div>
-            </div>
-            <ul class="project-bullets">
-              <li>Co-built a GPU repair production line from scratch within a two-person engineering team, driving equipment integration, process development, production qualification, and standardized repair workflows.</li>
-              <li>Performed failure analysis on defective GPUs and ran DOE to identify optimal repair materials, achieving a 90% repair success rate; every unit validated through AI server functional testing.</li>
-              <li>Optimized automated Thermal Interface Material (TIM) dispensing parameters (speed, pressure, time, volume) for a ~94% functional test pass rate on TIM repairs.</li>
-              <li>Developed a repair traceability system centralizing FA, inspection data, repair history, and validation results for end-to-end quality tracking.</li>
-              <li>Established standardized repair procedures, trained two engineers, and worked on-site with customers, project leads, and equipment vendors to keep production on track.</li>
-            </ul>
-            <div class="project-tags" style="margin-top:1.25rem">
-              <span class="project-tag">Failure Analysis</span>
-              <span class="project-tag">DOE</span>
-              <span class="project-tag">BGA Rework</span>
-              <span class="project-tag">X-ray Inspection</span>
-              <span class="project-tag">TIM Dispensing</span>
-            </div>
-          </div>
+      <!-- 开头卡片（公司名按用户要求不显示） -->
+      <div class="ind-header">
+        <h2 class="ind-h-title">Professional Experience</h2>
+        <p class="ind-h-sub">Manufacturing automation, process engineering, and hardware system integration.</p>
+        <div class="ind-h-divider"></div>
+        <h3 class="ind-h-role">Mechatronics Engineer</h3>
+        <div class="ind-h-meta">
+          <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Fremont, CA</span>
+          <span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>May 2026 – Present</span>
+          <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg>Full-time</span>
         </div>
-
-        <!-- ROLE B — R&D Process / NPI -->
-        <div class="exp-item fade-in">
-          <div class="exp-card">
-            <div class="exp-card-head">
-              <h3 class="exp-title">R&amp;D Process Development &amp; Early-Stage NPI</h3>
-              <span class="exp-date">May 2026 – Jul 2026</span>
-            </div>
-            <div class="project-stats">
-              <div class="stat"><span class="stat-value">10+</span><span class="stat-label">Samples Evaluated Daily</span></div>
-              <div class="stat"><span class="stat-value">−20%</span><span class="stat-label">Equipment Downtime</span></div>
-              <div class="stat"><span class="stat-value">−40%</span><span class="stat-label">Sample Fabrication Time</span></div>
-            </div>
-            <ul class="project-bullets">
-              <li>Designed and ran DOE for early-stage NPI across multiple process parameters and material combinations to find optimal manufacturing conditions.</li>
-              <li>Improved reliability of an Axxon MYT50L automated dispensing system by diagnosing failures and optimizing parameters, cutting downtime by 20%.</li>
-              <li>Integrated a Keyence ML-Z9600 3-axis laser system with custom fixtures and cutting programs, reducing sample fabrication time by 40% with better cut quality.</li>
-              <li>Translated customer requirements into engineering experiments and documented results linking process parameters to quality and inspection outcomes.</li>
-            </ul>
-            <div class="project-tags" style="margin-top:1.25rem">
-              <span class="project-tag">NPI</span>
-              <span class="project-tag">Automated Dispensing</span>
-              <span class="project-tag">Laser Processing</span>
-              <span class="project-tag">Fixture Design</span>
-            </div>
-          </div>
-        </div>
-
       </div>
+
+      <!-- ROLE A — GPU -->
+      <article class="ind-card fade-in">
+        <div class="ind-banner"><img src="Images/Industry/gpu-repair.jpg" alt="GPU chip on a circuit board" /></div>
+        <div class="ind-body">
+          <div class="ind-title-row">
+            <h3 class="ind-title">GPU Repair Production Line Development</h3>
+            <span class="ind-date">Jun 2026 – Present</span>
+          </div>
+          <p class="ind-tags">Equipment Integration · Manufacturing · Failure Analysis</p>
+          <div class="ind-stats">
+            <div class="ind-stat"><span class="ind-num">$400K+</span><span class="ind-lbl">Hardware Value Recovered</span></div>
+            <div class="ind-stat"><span class="ind-num">85</span><span class="ind-lbl">GPUs Repaired</span></div>
+            <div class="ind-stat"><span class="ind-num">86%</span><span class="ind-lbl">Overall Success Rate</span></div>
+            <div class="ind-stat"><span class="ind-num">~94%</span><span class="ind-lbl">TIM Repair Test Pass Rate</span></div>
+          </div>
+          <p class="ind-desc">Co-developed a GPU repair production line from the ground up within a two-person engineering team, covering equipment integration, process development, validation, and production operations.</p>
+          <div class="ind-divider"></div>
+          <h4 class="ind-sub">Key Responsibilities</h4>
+          <ul class="ind-resp">
+              <li><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V4h4l2 16H2Z"/><path d="M7 17h1M11 17h1M15 17h1"/></svg><div><p class="resp-t">Production Line Development</p><p class="resp-d">Co-built the repair line from scratch: equipment integration, production qualification, and standardized workflows.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><path d="M6 18h8M3 22h18M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg><div><p class="resp-t">Failure Analysis &amp; DOE</p><p class="resp-d">Ran failure analysis on defective GPUs and DOE on repair materials, reaching a 90% repair success rate.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><div><p class="resp-t">Process Optimization &amp; Validation</p><p class="resp-d">Tuned automated TIM dispensing (speed, pressure, time, volume), with every unit validated through AI server functional testing.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><div><p class="resp-t">Quality &amp; Traceability Systems</p><p class="resp-d">Built a traceability system that centralizes FA, inspection, repair history, and validation data.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><div><p class="resp-t">Technical Project Coordination</p><p class="resp-d">Worked on-site with customers, management, and vendors; wrote standard procedures and trained two engineers.</p></div></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ROLE B — R&D / NPI -->
+      <article class="ind-card fade-in">
+        <div class="ind-banner"><img src="Images/Industry/dispensing.jpg" alt="Automated dispensing needle releasing a droplet" style="object-position: center 40%" /></div>
+        <div class="ind-body">
+          <div class="ind-title-row">
+            <h3 class="ind-title">R&amp;D Process Development &amp; Early-Stage NPI</h3>
+            <span class="ind-date">May 2026 – Jul 2026</span>
+          </div>
+          <p class="ind-tags">Process Development · Automation · NPI</p>
+          <div class="ind-stats ind-stats-3">
+            <div class="ind-stat"><span class="ind-num">10+</span><span class="ind-lbl">Samples Evaluated Daily</span></div>
+            <div class="ind-stat"><span class="ind-num">−20%</span><span class="ind-lbl">Equipment Downtime</span></div>
+            <div class="ind-stat"><span class="ind-num">−40%</span><span class="ind-lbl">Sample Fabrication Time</span></div>
+          </div>
+          <p class="ind-desc">Ran DOE across process parameters and material combinations for early-stage NPI, improved automated dispensing reliability, and integrated a 3-axis laser system with custom fixtures and cutting programs.</p>
+          <div class="ind-divider"></div>
+          <h4 class="ind-sub">Key Responsibilities</h4>
+          <ul class="ind-resp">
+              <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg><div><p class="resp-t">Design of Experiments for NPI</p><p class="resp-d">Evaluated 10+ samples daily across process parameters and material combinations to find optimal conditions.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg><div><p class="resp-t">Automated Dispensing Reliability</p><p class="resp-d">Diagnosed failures on an Axxon MYT50L dispenser and optimized parameters, cutting downtime by 20%.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="3"/></svg><div><p class="resp-t">Laser System Integration &amp; Fixturing</p><p class="resp-d">Integrated a Keyence ML-Z9600 3-axis laser with custom fixtures and programs, cutting fabrication time by 40%.</p></div></li>
+              <li><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12Z"/></svg><div><p class="resp-t">Customer Requirements to Experiments</p><p class="resp-d">Turned customer requirements into experiments and documented how process parameters affect quality.</p></div></li>
+          </ul>
+        </div>
+      </article>
     </div>
   </section>
 
