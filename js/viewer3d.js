@@ -8,7 +8,7 @@ import { ARM_JOINTS, zup } from './arm-joints.js';
 
 const draco = new DRACOLoader().setDecoderPath(new URL('./draco/', import.meta.url).href);
 const loader = new GLTFLoader().setDRACOLoader(draco);
-const LIMIT = Math.PI / 2;            // ±90° per joint
+const DEFAULT_LIMIT = 90;             // ±90° per joint unless the joint table says otherwise
 const HILITE = new THREE.Color('#c8f040');
 
 function webglOK() {
@@ -85,7 +85,7 @@ export async function initOrbitViewer(container) {
   hidePoster(container);
 }
 
-// Hero arm: drag a link to rotate its joint (±90°), drag empty space to orbit, double-click to reset
+// Hero arm: drag a link to rotate its joint (±90°, base 360°), drag empty space to orbit, double-click to reset
 export async function initArmViewer(container) {
   if (!webglOK()) return;
   const v = baseViewer(container, { autoRotateSpeed: 1.2 });
@@ -101,7 +101,8 @@ export async function initArmViewer(container) {
     g.position.copy(zup(J.pivot));
     model.add(g); g.updateMatrixWorld(true);
     parent.attach(g);
-    joints.push({ group: g, axis: zup(J.axis, true).normalize(), angle: 0, meshes: [] });
+    joints.push({ group: g, axis: zup(J.axis, true).normalize(), angle: 0, meshes: [],
+      limit: THREE.MathUtils.degToRad(J.limit ?? DEFAULT_LIMIT) });
     parent = g;
   });
   // attach each part to its joint, keep world transform; clone materials for per-part highlight
@@ -124,7 +125,7 @@ export async function initArmViewer(container) {
 
   const setAngle = (k, a) => {
     const j = joints[k];
-    j.angle = THREE.MathUtils.clamp(a, -LIMIT, LIMIT);
+    j.angle = Number.isFinite(j.limit) ? THREE.MathUtils.clamp(a, -j.limit, j.limit) : a;
     j.group.quaternion.setFromAxisAngle(j.axis, j.angle);
   };
 
@@ -196,6 +197,7 @@ export async function initArmViewer(container) {
 
   // double-click: ease every joint back to zero
   el.addEventListener('dblclick', () => {
+    joints.forEach((j, k) => { if (!Number.isFinite(j.limit)) setAngle(k, Math.atan2(Math.sin(j.angle), Math.cos(j.angle))); });
     const from = joints.map(j => j.angle), t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / 500), ease = 1 - Math.pow(1 - p, 3);
